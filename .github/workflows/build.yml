@@ -1,0 +1,36 @@
+name: Build UnclePecos
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel 4
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: UnclePecos-VST3-Windows
+          path: build/UnclePecos_artefacts/Release/VST3/
+
+  macos:
+    name: macOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+      - name: Build
+        run: cmake --build build --config Release --parallel 4
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: UnclePecos-VST3-macOS
+          path: build/UnclePecos_artefacts/Release/VST3/
